@@ -35,12 +35,12 @@ export const navigation: NavCategory[] = [
     children: [
       { label: "Bubble Sort", path: "/sorting/bubble" },
       { label: "Insertion Sort", path: "/sorting/insertion" },
+      { label: "Heap Sort", path: "/sorting/heap" },
     ],
   },
   {
     label: "Searching",
     icon: Search,
-    isComingSoon: true,
     children: [
       { label: "Linear Search", path: "/searching/linear" },
       { label: "Binary Search", path: "/searching/binary" },
