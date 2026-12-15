@@ -82,7 +82,7 @@ export function AlgorithmCodePanel({
               {description}
             </p>
             <p className="mt-4 border-t border-base-300 pt-3 text-xs leading-5 text-base-content/60">
-              Read the highlighted line together with the bars above. The
+              Read the highlighted line together with the values above. The
               explanation describes what the line is doing right now.
             </p>
           </div>

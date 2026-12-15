@@ -12,7 +12,7 @@ import type {
   VisualizationStatus,
   VisualizationStep,
 } from "@/engine/types/visualization";
-import { AlgorithmCodePanel } from "@/features/sorting/components/AlgorithmCodePanel";
+import { AlgorithmCodePanel } from "@/components/ui/AlgorithmCodePanel";
 import { SortBar } from "@/features/sorting/components/SortBar";
 
 const DEFAULT_INITIAL_VALUES = [42, 18, 65, 31, 77, 24, 53, 12, 89, 37];

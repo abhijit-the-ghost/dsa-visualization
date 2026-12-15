@@ -20,12 +20,12 @@ const developerUrl = "https://github.com/abhijit-the-ghost";
 const currentFeatures = [
   "Bubble Sort with step-by-step playback",
   "Insertion Sort with a growing sorted prefix",
+  "Linear and Binary Search with a target-value control",
   "Live source-line highlighting and explanations",
   "DaisyUI themes saved on your device",
 ];
 
 const roadmapItems = [
-  "Linear Search and Binary Search",
   "Linked Lists, Trees, and Graphs",
   "More sorting algorithms and comparisons",
   "Saved preferences and deeper progress tracking",

@@ -19,4 +19,15 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // shadcn / Bklit registry source (vendor-owned, may mix hooks, contexts
+    // and components in one file) — fast-refresh lint rule doesn't apply.
+    files: [
+      'src/components/charts/**/*.{ts,tsx}',
+      'src/components/ui/**/*.{ts,tsx}',
+    ],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])

@@ -4,7 +4,7 @@ A browser-based workspace for learning data structures and algorithms through in
 
 > **Project status:** early scaffold
 >
-> The application now has a landing page, project/about page, and working Bubble Sort and Insertion Sort visualizers. They use immutable algorithm frames, educational guides, manual stepping, playback, and persisted theme selection. Searching, shared visualization state, and the remaining data structures are still planned.
+> The application now has a landing page, project/about page, working Bubble Sort and Insertion Sort visualizers, and Linear Search and Binary Search visualizers. They use immutable algorithm frames, educational guides, manual stepping, playback, and persisted theme selection. Shared visualization state and the remaining data structures are still planned.
 
 ## What exists today
 
@@ -18,9 +18,11 @@ A browser-based workspace for learning data structures and algorithms through in
 - An About page at `/about` with developer, GitHub, roadmap, and setup information.
 - Route-aware smooth scroll restoration that returns to the top on navigation.
 - Working `/sorting/bubble` and `/sorting/insertion` routes with frame-based visualizers.
-- Educational guides for both sorting algorithms with plain-language steps, pseudocode, complexity, and animation legends.
+- Working `/searching/linear` and `/searching/binary` routes with a shared array visualizer.
+- Educational guides for each algorithm with plain-language steps, pseudocode, complexity, and animation legends.
 - A side-by-side live source-code panel that highlights the active algorithm line and explains what it is doing.
 - Playback controls, manual stepping, array generation, array sizing, and playback speed up to 6x inside the visualization card.
+- A target-value control for the search visualizers, including a sorted-input mode for Binary Search.
 - A DaisyUI theme controller with a persisted selection in `localStorage`.
 - A custom SVG favicon and SEO, Open Graph, and Twitter metadata in `index.html`.
 - Navigation metadata for the landing/about pages, sorting, searching, and future data-structure areas.
@@ -32,23 +34,23 @@ The Header and Sidebar are mounted by `PageLayout`. Bubble Sort and Insertion So
 
 ## Implemented and planned visualizations
 
-The sorting modules are now functional:
+The sorting and searching modules are now functional:
 
 - **Sorting**
   - Bubble Sort — adjacent comparisons and swaps, with a guide to the pass-by-pass process.
   - Insertion Sort — grows a sorted prefix by moving each new value left into place.
-
-The next planned modules are shown as roadmap items in the sidebar; Searching is currently marked as coming soon:
-
 - **Searching**
-  - Linear Search
-  - Binary Search
+  - Linear Search — scans from left to right, ruling out values as it goes.
+  - Binary Search — halves a sorted window by comparing its middle value with the target.
+
+The next planned modules are shown as roadmap items in the sidebar:
+
 - **Future data structures**
   - Linked Lists
   - Trees
   - Graphs
 
-Both sorting visualizers generate immutable frames from pure algorithm functions, highlight the matching source-code line, and share playback controls. The searching and data-structure modules remain placeholders.
+The sorting visualizer renders bars, and the search visualizers render array cells. Every visualizer generates immutable frames from pure algorithm functions, highlights the matching source-code line, and shares playback controls. The data-structure modules remain placeholders.
 
 ## Getting started
 
@@ -142,13 +144,17 @@ index.html
                 ├── Header
                 ├── Sidebar
                 ├── LandingPage / AboutPage
-                └── BubbleSortPage / InsertionSortPage
-                    ├── Sorting guide
-                    └── SortingVisualizer
-                        └── SortBar
+                ├── BubbleSortPage / InsertionSortPage
+                │   ├── Sorting guide
+                │   └── SortingVisualizer
+                │       └── SortBar
+                └── LinearSearchPage / BinarySearchPage
+                    ├── Search guide
+                    └── ArrayVisualizer
+                        └── ArrayElement
 ```
 
-The visualization frame model lives in `src/engine/types/visualization.ts`. Algorithm frame generation lives in the sorting algorithm modules, while `SortingVisualizer` provides the shared playback UI.
+The visualization and search frame models live in `src/engine/types/visualization.ts`. Frame generation lives in the algorithm modules, while `SortingVisualizer` and `ArrayVisualizer` provide the shared playback UIs. The reusable source-code panel lives in `src/components/ui/AlgorithmCodePanel.tsx`.
 
 ## Technology
 
@@ -166,7 +172,7 @@ The visualization frame model lives in `src/engine/types/visualization.ts`. Algo
 
 ## Current limitations
 
-- Bubble Sort and Insertion Sort are implemented; searching and the data-structure modules are not yet available.
+- Bubble Sort, Insertion Sort, Linear Search, and Binary Search are implemented; the data-structure modules are not yet available.
 - Visualization state is local to the shared sorting component; there is no persistent visualization store yet.
 - Navigation entries for unimplemented modules describe the roadmap rather than available pages.
 - The Header's search affordance is presentation-only; the GitHub link opens the project repository.
